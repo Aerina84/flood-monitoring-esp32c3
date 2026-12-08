@@ -1,24 +1,31 @@
-# Switch Example
+# Flood Monitoring System (ESP32-C3)
+EGB 4143 Real-Time Embedded Systems, Sep 2026
 
-## Build and Flash firmware
+Water level monitoring with local LEDs/buzzer and cloud features
+via ESP RainMaker Classic: app control, push notifications,
+Alexa voice, OTA updates, Espressif Insights.
 
-Follow the ESP RainMaker Documentation [Get Started](https://rainmaker.espressif.com/docs/get-started.html) section to build and flash this firmware. Just note the path of this example.
+## Hardware
+Seeed XIAO ESP32-C3, water level sensor, 3 LEDs, buzzer, push button.
 
-## What to expect in this example?
+| Part | GPIO |
+|---|---|
+| Sensor signal / power | 3 / 4 |
+| LED green / yellow / red | 5 / 6 / 7 |
+| Buzzer | 10 |
+| Reset button (BOOT) | 9 |
 
-- This example uses the BOOT button and RGB LED on the ESP32-S2-Saola-1/ESP32-C3-DevKitC board to demonstrate a switch.
-- The LED state (green color) indicates the state of the switch.
-- Pressing the BOOT button will toggle the state of the switch and hence the LED. This will also reflect on the phone app.
-- Toggling the button on the phone app should toggle the LED on your board, and also print messages like these on the ESP32-S2 monitor:
+## Risk levels
+Normal / Watch (25%) / Warning (50%) / Critical (75%), hysteresis 5%.
 
-```
-I (16073) app_main: Received value = true for Switch - power
-```
+## Firmware
+ESP-IDF, FreeRTOS: sensor, process, cloud and notification tasks
+connected by queues, an event group and timers (water_monitor.c).
 
-### LED not working?
+## Build and flash
+idf.py set-target esp32c3
+idf.py build
+idf.py -p COMx flash monitor
 
-The ESP32-S2-Saola-1 board has the RGB LED connected to GPIO 18. However, a few earlier boards may have it on GPIO 17. Please use `CONFIG_WS2812_LED_GPIO` to set the appropriate value.
-
-### Reset to Factory
-
-Press and hold the BOOT button for more than 3 seconds to reset the board to factory defaults. You will have to provision the board again to use it.
+## Link(s)
+Video: https://youtu.be/qWKCCLmB4kg
